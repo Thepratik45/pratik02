@@ -476,8 +476,8 @@ topBtn.onclick=()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'});
  /* portrait tilt */
  const port=document.querySelector('.portrait');
  if(port&&!RM){addEventListener('pointermove',e=>{
-   const x=(e.clientX/innerWidth-.5)*7,y=(e.clientY/innerHeight-.5)*-7;
-   port.style.transform='perspective(900px) rotateY('+x+'deg) rotateX('+y+'deg)';},{passive:true});}
+   const x=(e.clientX/innerWidth-.5)*20,y=(e.clientY/innerHeight-.5)*-20;
+   port.style.transform='perspective(700px) rotateY('+x+'deg) rotateX('+y+'deg) scale(1.03)';},{passive:true});}
  /* chip pop + sparkles on tap anywhere fun */
  function sparkle(x,y){if(RM)return;for(let i=0;i<8;i++){const s=document.createElement('span');
   s.className='spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
