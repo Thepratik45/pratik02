@@ -217,11 +217,11 @@ footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;col
 #paperPlane{position:fixed;left:0;top:0;width:34px;height:auto;z-index:40;pointer-events:none;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 5px 7px rgba(122,32,72,.30))}
 @media(max-width:640px){#paperPlane{width:25px}.ketki-wrap{width:100px;height:100px}.ketki{width:74px}}
 @media(prefers-reduced-motion:reduce){#paperPlane{display:none}}
-.scroll-dates{position:fixed;right:40px;top:50%;transform:translateY(-50%);z-index:39;display:flex;flex-direction:column;gap:.55rem;pointer-events:none}
-.scroll-dates span{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:var(--muted);background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:999px;padding:.28rem .6rem;white-space:nowrap;opacity:0;transform:translateX(14px);transition:opacity .9s ease,transform .9s ease;backdrop-filter:blur(6px)}
-.scroll-dates span.in{opacity:.82;transform:none}
-@media(max-width:640px){.scroll-dates{right:6px;gap:.4rem}.scroll-dates span{font-size:.58rem;letter-spacing:.06em;padding:.2rem .42rem;background:rgba(255,255,255,.42)}.scroll-dates span.in{opacity:.68}}
-@media(prefers-reduced-motion:reduce){.scroll-dates span{opacity:.55;transform:none;transition:none}}
+.scroll-dates{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:39;width:36px;height:190px;pointer-events:none}
+.scroll-dates span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:mixed;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;color:var(--muted);background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:999px;padding:.7rem .3rem;white-space:nowrap;opacity:0;transform:translateX(14px);transition:opacity .7s ease,transform .7s ease;backdrop-filter:blur(6px)}
+.scroll-dates span.in{opacity:.88;transform:none}
+@media(max-width:640px){.scroll-dates{right:5px;width:30px;height:165px}.scroll-dates span{font-size:.6rem;letter-spacing:.08em;padding:.55rem .22rem;background:rgba(255,255,255,.45)}.scroll-dates span.in{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.scroll-dates span{transform:none;transition:opacity .3s ease}.scroll-dates span.in{transform:none}}
 .ketki.in{animation:ketki-sway 7s ease-in-out 2.6s infinite alternate}
 .ketki .bract{transform-origin:60px 86px;transform:rotate(0deg) scale(.32,.72);opacity:.35;transition:transform 2.4s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
 .ketki.in .bract{opacity:1;transform:rotate(var(--r)) scale(1)}
@@ -498,9 +498,9 @@ if(plane&&!reduced){let ticking=false;
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(fly);}},{passive:true});
  addEventListener('resize',fly,{passive:true});fly();}
 const dateMarks=document.querySelectorAll('.scroll-dates span');
-if(dateMarks.length&&!reduced){const marks=[.08,.24,.40,.56,.72,.86];let dticking=false;
+if(dateMarks.length){const windows=[[.06,.20],[.20,.34],[.34,.48],[.48,.62],[.62,.76],[.76,.90]];let dticking=false;
  const revealDates=()=>{dticking=false;const h=document.documentElement,max=Math.max(1,h.scrollHeight-h.clientHeight),p=Math.min(1,Math.max(0,h.scrollTop/max));
-  dateMarks.forEach((el,i)=>el.classList.toggle('in',p>=marks[i]));};
+  dateMarks.forEach((el,i)=>el.classList.toggle('in',p>=windows[i][0]&&p<windows[i][1]));};
  addEventListener('scroll',()=>{if(!dticking){dticking=true;requestAnimationFrame(revealDates);}},{passive:true});
  addEventListener('resize',revealDates,{passive:true});revealDates();}
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
