@@ -212,6 +212,14 @@ h2 em{font-style:italic;font-weight:500;color:var(--rose)}
 .contact-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2.2rem}
 footer{text-align:center;color:var(--muted);font-size:.88rem;padding:2.5rem 1rem 3rem;border-top:1px solid var(--line);max-width:1080px;margin:2rem auto 0}
 footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--ink)}
+.ketki{display:block;width:58px;height:auto;margin:.9rem auto .1rem;overflow:visible;transform-origin:50% 92%}
+.ketki.in{animation:ketki-sway 7s ease-in-out 2.6s infinite alternate}
+.ketki .bract{transform-origin:60px 86px;transform:rotate(0deg) scale(.32,.72);opacity:.35;transition:transform 2.4s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
+.ketki.in .bract{opacity:1;transform:rotate(var(--r)) scale(1)}
+.ketki .spike{transform-origin:60px 86px;transform:scale(.55,.7);opacity:.5;transition:transform 2.2s cubic-bezier(.22,1,.36,1) .25s,opacity 1.6s ease .25s}
+.ketki.in .spike{transform:scale(1);opacity:1}
+@keyframes ketki-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media(prefers-reduced-motion:reduce){.ketki,.ketki.in{animation:none}.ketki .bract{transform:rotate(var(--r)) scale(1);opacity:1;transition:none}.ketki .spike{transform:scale(1);opacity:1;transition:none}}
 #top{position:fixed;right:1.1rem;bottom:1.1rem;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--deep);font-size:1.15rem;cursor:pointer;box-shadow:0 12px 28px rgba(157,44,90,.22);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
 #top.show{opacity:1;pointer-events:auto}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
@@ -452,7 +460,7 @@ footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;col
   <p class="intro" style="margin-top:1.6rem">Trinity College of Arts, Commerce and Science, Yevalewadi, Pune – 411048</p>
 </section>
 </main>
-<footer><p class="sig">— Pratik</p><p>© 2026 Asst. Prof. Pratik Hanumant Adhav · Crafted with curiosity in Pune</p><p style="margin-top:.6rem;font-size:.78rem;letter-spacing:.35em;opacity:.55">11 • 04 • 26</p></footer>
+<footer><p class="sig">— Pratik</p><p>© 2026 Asst. Prof. Pratik Hanumant Adhav · Crafted with curiosity in Pune</p><svg class="ketki" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><defs><linearGradient id="ketkiBract" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3d9c8"/><stop offset=".55" stop-color="#fff6e8"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="ketkiSpike" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8b98a"/><stop offset="1" stop-color="#f7ddae"/></linearGradient></defs><path d="M60 88 C58 95 58 99 60 103 C62 99 62 95 60 88Z" fill="#9db98a"/><g fill="url(#ketkiBract)" stroke="rgba(157,44,90,.18)" stroke-width="1"><path class="bract" style="--r:-52deg;transition-delay:.05s" d="M60 86 C48 66 44 42 50 14 C60 36 63 62 60 86Z"/><path class="bract" style="--r:52deg;transition-delay:.05s" d="M60 86 C72 66 76 42 70 14 C60 36 57 62 60 86Z"/><path class="bract" style="--r:-34deg;transition-delay:.22s" d="M60 86 C50 62 48 34 54 6 C62 32 64 60 60 86Z"/><path class="bract" style="--r:34deg;transition-delay:.22s" d="M60 86 C70 62 72 34 66 6 C58 32 56 60 60 86Z"/><path class="bract" style="--r:-17deg;transition-delay:.4s" d="M60 86 C54 60 54 30 58 4 C64 30 64 60 60 86Z"/><path class="bract" style="--r:17deg;transition-delay:.4s" d="M60 86 C66 60 66 30 62 4 C56 30 56 60 60 86Z"/></g><g class="spike"><path d="M60 86 C52 70 52 46 60 28 C68 46 68 70 60 86Z" fill="url(#ketkiSpike)"/><g fill="#fffaf0" opacity=".85"><circle cx="56" cy="70" r="2.2"/><circle cx="64" cy="64" r="2.2"/><circle cx="57" cy="56" r="2"/><circle cx="63" cy="49" r="2"/><circle cx="59" cy="41" r="1.8"/><circle cx="61" cy="34" r="1.6"/></g></g></svg><p style="margin-top:.35rem;font-size:.78rem;letter-spacing:.35em;opacity:.55">11 • 04 • 26</p></footer>
 <button id="top" aria-label="Back to top">↑</button>
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -467,6 +475,8 @@ else{let ri=0,ci=roles[0].length,del=true;
 const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const ketki=document.querySelector('.ketki');
+if(ketki){if(reduced){ketki.classList.add('in');}else{const kio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ketki.classList.add('in');kio.unobserve(ketki);}}),{threshold:.45});kio.observe(ketki);}}
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';
  if(reduced){el.textContent=end+suf;return;}
