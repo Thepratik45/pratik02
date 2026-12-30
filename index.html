@@ -349,9 +349,10 @@
   .paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,var(--rose-deep),var(--rose) 55%,rgba(201,79,120,.15));opacity:.9}
   .paper::after{content:"";position:absolute;right:0;top:0;width:46px;height:46px;background:linear-gradient(225deg,var(--paper) 0 48%,var(--blush) 50%,#fff 72%);clip-path:polygon(0 0,100% 0,100% 100%);transition:width .45s,height .45s}
   .paper.flipped{transform:rotateY(0);opacity:1}
-  .paper:hover,.paper:focus-visible,.paper.tap-flip{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03);background:linear-gradient(100deg,#fff,var(--blush-2) 72%,var(--blush));box-shadow:18px 24px 38px -24px rgba(168,58,95,.75);outline:none;z-index:2}
-  .paper:hover::after,.paper:focus-visible::after,.paper.tap-flip::after{width:104px;height:104px}
-  .paper:hover h4,.paper:focus-visible h4,.paper.tap-flip h4{color:var(--rose-deep)}
+  .paper:focus-visible,.paper.tap-flip{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03);background:linear-gradient(100deg,#fff,var(--blush-2) 72%,var(--blush));box-shadow:18px 24px 38px -24px rgba(168,58,95,.75);outline:none;z-index:2}
+  .paper:focus-visible::after,.paper.tap-flip::after{width:104px;height:104px}
+  .paper:focus-visible h4,.paper.tap-flip h4{color:var(--rose-deep)}
+  @media(hover:hover) and (pointer:fine){.paper:hover{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03);background:linear-gradient(100deg,#fff,var(--blush-2) 72%,var(--blush));box-shadow:18px 24px 38px -24px rgba(168,58,95,.75);outline:none;z-index:2}.paper:hover::after{width:104px;height:104px}.paper:hover h4{color:var(--rose-deep)}}
   /* footer: large book that visibly closes, and replays */
   .book-close{width:min(560px,92vw);height:186px;margin:0 auto 26px;position:relative;perspective:1000px;filter:drop-shadow(0 26px 28px rgba(168,58,95,.28))}
   .book-close::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--page);border:2px solid var(--gold);color:var(--gold);font-size:22px;opacity:0;transition:opacity .5s .75s,transform .6s .75s}
@@ -409,12 +410,14 @@
   /* ---- page hover everywhere: hover lifts, click toggles on, click again off ---- */
   .page-hover{position:relative;transform-origin:left center;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .45s,background .35s;will-change:transform}
   .page-hover::after{content:"";position:absolute;right:0;top:0;width:0;height:0;z-index:3;pointer-events:none;background:linear-gradient(225deg,var(--paper) 0 48%,var(--blush) 50%,#fff 72%);clip-path:polygon(0 0,100% 0,100% 100%);transition:width .45s,height .45s}
-  .page-hover:hover,.page-hover.page-on{transform:perspective(1100px) rotateY(-7deg) translateX(10px) translateY(-6px) scale(1.015);box-shadow:18px 24px 38px -24px rgba(168,58,95,.65);z-index:2}
-  .page-hover:hover::after,.page-hover.page-on::after{width:64px;height:64px}
-  section.chapter .wrap.page-hover:hover,section.chapter .wrap.page-on{transform:perspective(1400px) rotateY(-2.2deg) translateX(6px) translateY(-4px)}
+  .page-hover.page-on{transform:perspective(1100px) rotateY(-7deg) translateX(10px) translateY(-6px) scale(1.015);box-shadow:18px 24px 38px -24px rgba(168,58,95,.65);z-index:2}
+  .page-hover.page-on::after{width:64px;height:64px}
+  section.chapter .wrap.page-on{transform:perspective(1400px) rotateY(-2.2deg) translateX(6px) translateY(-4px)}
   section.chapter .wrap.page-hover::after{width:0;height:0}
-  section.chapter .wrap.page-hover:hover::after,section.chapter .wrap.page-on::after{width:84px;height:84px}
-  .paper.page-hover:hover,.paper.page-on{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03)}
+  section.chapter .wrap.page-on::after{width:84px;height:84px}
+  .paper.page-on{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03)}
+  @media(hover:hover) and (pointer:fine){.page-hover:hover{transform:perspective(1100px) rotateY(-7deg) translateX(10px) translateY(-6px) scale(1.015);box-shadow:18px 24px 38px -24px rgba(168,58,95,.65);z-index:2}.page-hover:hover::after{width:64px;height:64px}section.chapter .wrap.page-hover:hover{transform:perspective(1400px) rotateY(-2.2deg) translateX(6px) translateY(-4px)}section.chapter .wrap.page-hover:hover::after{width:84px;height:84px}.paper.page-hover:hover{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03)}}
+  @media(hover:none){.off:not(.page-on):hover{transform:none;border-color:var(--line)}.row:not(.active):not(.page-on):hover{background:transparent}}
   @media(prefers-reduced-motion:reduce){.photo-book::before{animation:none}.sig-flourish path{stroke-dashoffset:0;transition:none}section.chapter h2 em{background-size:100% 58%}.page-hover{transition:none}.page-hover:hover,.page-hover.page-on{transform:none}}
 
   /* ---- reader controls: font size + night mode ---- */
@@ -830,7 +833,6 @@
   requestAnimationFrame(function(){ setTimeout(function(){ document.body.classList.add("opened"); }, reduced?0:180); });
   var paperObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("flipped"); paperObs.unobserve(e.target); } }); },{threshold:.28});
   document.querySelectorAll(".paper").forEach(function(el){ if(reduced) el.classList.add("flipped"); else paperObs.observe(el); });
-  document.querySelectorAll(".paper").forEach(function(el){ el.addEventListener("click",function(){ el.classList.toggle("tap-flip"); }); });
   var closeObs = new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting) footer.classList.add("closed");
     else if(e.boundingClientRect.top > 0) footer.classList.remove("closed");
@@ -872,8 +874,9 @@
     el.addEventListener("click",function(ev){
       if(ev.target.closest("a,button")) return; /* links keep working */
       ev.stopPropagation();
-      el.classList.toggle("page-on");
-      if(el.classList.contains("paper")) el.classList.toggle("tap-flip",el.classList.contains("page-on"));
+      var on=el.classList.toggle("page-on");
+      if(el.classList.contains("paper")) el.classList.toggle("tap-flip",on);
+      if(window.matchMedia("(hover:none)").matches && document.activeElement===el) el.blur();
     });
   });
 
