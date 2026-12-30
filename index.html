@@ -349,11 +349,11 @@
   .paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,var(--rose-deep),var(--rose) 55%,rgba(201,79,120,.15));opacity:.9}
   .paper::after{content:"";position:absolute;right:0;top:0;width:46px;height:46px;background:linear-gradient(225deg,var(--paper) 0 48%,var(--blush) 50%,#fff 72%);clip-path:polygon(0 0,100% 0,100% 100%);transition:width .45s,height .45s}
   .paper.flipped{transform:rotateY(0);opacity:1}
-  .paper:hover,.paper:focus-visible,.paper.tap-flip{transform:rotateY(-15deg) translateX(12px) translateY(-5px) scale(1.015);background:linear-gradient(100deg,#fff,var(--blush-2) 72%,var(--blush));box-shadow:18px 24px 38px -24px rgba(168,58,95,.75);outline:none;z-index:2}
-  .paper:hover::after,.paper:focus-visible::after,.paper.tap-flip::after{width:78px;height:78px}
+  .paper:hover,.paper:focus-visible,.paper.tap-flip{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03);background:linear-gradient(100deg,#fff,var(--blush-2) 72%,var(--blush));box-shadow:18px 24px 38px -24px rgba(168,58,95,.75);outline:none;z-index:2}
+  .paper:hover::after,.paper:focus-visible::after,.paper.tap-flip::after{width:104px;height:104px}
   .paper:hover h4,.paper:focus-visible h4,.paper.tap-flip h4{color:var(--rose-deep)}
   /* footer: large book that visibly closes, and replays */
-  .book-close{width:min(480px,88vw);height:154px;margin:0 auto 26px;position:relative;perspective:1000px;filter:drop-shadow(0 26px 28px rgba(168,58,95,.28))}
+  .book-close{width:min(560px,92vw);height:186px;margin:0 auto 26px;position:relative;perspective:1000px;filter:drop-shadow(0 26px 28px rgba(168,58,95,.28))}
   .book-close::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--page);border:2px solid var(--gold);color:var(--gold);font-size:22px;opacity:0;transition:opacity .5s .75s,transform .6s .75s}
   .book-close i{position:absolute;top:0;bottom:0;width:50%;border:2px solid rgba(168,58,95,.45);transition:transform 1.55s cubic-bezier(.65,0,.25,1);backface-visibility:hidden}
   .book-close i:first-child{left:0;transform-origin:right center;border-radius:18px 4px 4px 18px;transform:rotateY(-74deg);background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(168,58,95,.13) 26px),linear-gradient(90deg,#d96d90,var(--blush) 72%,var(--page))}
@@ -364,9 +364,9 @@
   footer.closed .book-close i{transform:rotateY(0)}
   footer.closed .book-close::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
   /* chapter indicator: prominent fixed bookmark */
-  #chapterIndicator{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;min-width:178px;max-width:min(300px,72vw);background:linear-gradient(135deg,var(--rose-deep),var(--rose));color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:6px 18px 18px 6px;padding:11px 18px 12px 16px;box-shadow:0 18px 36px -16px rgba(120,35,66,.85);pointer-events:none}
+  #chapterIndicator{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:999;min-width:210px;outline:3px solid var(--gold);outline-offset:3px;max-width:min(300px,72vw);background:linear-gradient(135deg,var(--rose-deep),var(--rose));color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:6px 18px 18px 6px;padding:11px 18px 12px 16px;box-shadow:0 18px 36px -16px rgba(120,35,66,.85);pointer-events:none}
   #chapterIndicator .ci-kicker{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.88}
-  #chapterIndicator strong{display:block;font-family:var(--serif);font-size:25px;line-height:1.12;letter-spacing:.01em;white-space:nowrap}
+  #chapterIndicator strong{display:block;font-family:var(--serif);font-size:30px;line-height:1.12;letter-spacing:.01em;white-space:nowrap}
   #chapterIndicator.changed{animation:chapterPop .55s cubic-bezier(.34,1.56,.64,1)}
   @keyframes chapterPop{0%{transform:translateY(10px) scale(.94)}55%{transform:translateY(-4px) scale(1.045)}100%{transform:none}}
   @media(max-width:640px){footer{padding-bottom:118px}#chapterIndicator{left:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:150px;padding:9px 14px 10px 13px}#chapterIndicator strong{font-size:21px}.book-close{height:126px}.book-close i::before{font-size:24px}}
