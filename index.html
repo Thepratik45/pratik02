@@ -331,9 +331,35 @@
     .spine,.photo-book,.off,.btn,.chip{transition:none}
     .marker{transition:none}
   }
+
+  /* book effects */
+  .book-open{position:fixed;inset:0;z-index:90;pointer-events:none;perspective:1400px}
+  .book-open i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#e9a8bc,#f7d3de);box-shadow:inset 0 0 0 1px var(--line);transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
+  .book-open i:first-child{left:0;transform-origin:left center}
+  .book-open i:last-child{right:0;transform-origin:right center;background:linear-gradient(270deg,#e9a8bc,#f7d3de)}
+  body.opened .book-open i:first-child{transform:rotateY(-96deg)}
+  body.opened .book-open i:last-child{transform:rotateY(96deg)}
+  .photo-book{overflow:visible}
+  .photo-book img{border-radius:6px 12px 12px 6px}
+  .photo-book::after{content:"";position:absolute;right:18px;top:-4px;width:24px;height:118px;background:linear-gradient(180deg,var(--rose),var(--rose-deep));clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:0 8px 14px -8px rgba(168,58,95,.7);z-index:3;transform-origin:top center;animation:ribbonSway 4s ease-in-out infinite}
+  @keyframes ribbonSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+  .papers{perspective:1200px}
+  .paper{transform-origin:left center;transform:rotateY(-18deg);opacity:.25;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s,background .3s}
+  .paper.flipped{transform:rotateY(0);opacity:1}
+  .paper:hover{transform:rotateY(-4deg) translateX(4px)}
+  .book-close{width:min(340px,78vw);height:92px;margin:0 auto 18px;position:relative;perspective:900px}
+  .book-close i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,var(--blush),var(--page));border:1px solid var(--line);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+  .book-close i:first-child{left:0;transform-origin:right center;border-radius:12px 2px 2px 12px;transform:rotateY(-58deg)}
+  .book-close i:last-child{right:0;transform-origin:left center;border-radius:2px 12px 12px 2px;transform:rotateY(58deg);background:linear-gradient(270deg,var(--blush),var(--page))}
+  footer.closed .book-close i{transform:rotateY(0)}
+  #chapterIndicator{position:fixed;left:14px;bottom:18px;z-index:62;background:rgba(255,250,247,.92);border:1px solid var(--blush);border-left:6px solid var(--rose);border-radius:4px 14px 14px 4px;padding:8px 14px 8px 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);box-shadow:0 12px 26px -18px rgba(168,58,95,.7);pointer-events:none}
+  @media(max-width:640px){#chapterIndicator{left:8px;bottom:10px;font-size:10.5px;padding:7px 10px}}
+  @media(prefers-reduced-motion:reduce){.book-open{display:none}.photo-book::after{animation:none}.paper{transform:none;opacity:1;transition:none}.book-close i{transition:none;transform:none}}
 </style>
 </head>
 <body>
+<div class="book-open" aria-hidden="true"><i></i><i></i></div>
+<div id="chapterIndicator" aria-hidden="true">Cover</div>
 <div id="markers" aria-hidden="true">
   <div class="marker">🎳 19 • 02 • 26</div>
   <div class="marker">🏖️ 08 • 03 • 26</div>
@@ -581,6 +607,7 @@
 </main>
 
 <footer id="footer">
+  <div class="book-close" aria-hidden="true"><i></i><i></i></div>
   <svg class="flower" id="flower" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
     <defs>
       <linearGradient id="petalGrad" x1="0" y1="1" x2="0" y2="0">
@@ -708,6 +735,25 @@
   window.addEventListener("scroll", requestPathLine, {passive:true});
   window.addEventListener("resize", requestPathLine);
   updatePathLine();
+
+
+  /* book effects */
+  requestAnimationFrame(function(){ setTimeout(function(){ document.body.classList.add("opened"); }, reduced?0:180); });
+  var paperObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("flipped"); paperObs.unobserve(e.target); } }); },{threshold:.28});
+  document.querySelectorAll(".paper").forEach(function(el){ if(reduced) el.classList.add("flipped"); else paperObs.observe(el); });
+  var closeObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ footer.classList.add("closed"); closeObs.disconnect(); } }); },{threshold:.22});
+  closeObs.observe(footer);
+  var indicator = document.getElementById("chapterIndicator");
+  var chapterNames = [["person","Chapter 01 · Person"],["path","Chapter 02 · Path"],["work","Chapter 03 · Work"],["contact","Epilogue"]];
+  function updateIndicator(){
+    var label="Cover", focus=window.innerHeight*.45;
+    chapterNames.forEach(function(pair){ var el=document.getElementById(pair[0]); if(el && el.getBoundingClientRect().top<=focus) label=pair[1]; });
+    if(footer.getBoundingClientRect().top<=window.innerHeight*.72) label="The End";
+    indicator.textContent=label;
+  }
+  window.addEventListener("scroll",updateIndicator,{passive:true});
+  window.addEventListener("resize",updateIndicator);
+  updateIndicator();
 
   /* ---- paper plane + date markers ---- */
   var markers = Array.prototype.slice.call(document.querySelectorAll(".marker"));
