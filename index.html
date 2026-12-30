@@ -189,14 +189,16 @@
   .off p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.55}
 
   /* path rows */
-  .path-progress{position:sticky;top:58px;z-index:30;margin:34px 0 6px;padding:12px 0 10px;background:linear-gradient(180deg,rgba(253,244,239,.96),rgba(253,244,239,.88));backdrop-filter:blur(8px)}
-  .path-progress-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
-  .path-progress-meta b{font-weight:500;color:var(--rose-deep)}
-  .path-track{position:relative;height:12px;border-radius:3px;background:linear-gradient(180deg,#f0d2bd,var(--shelf));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 18px -12px rgba(122,85,99,.55);overflow:visible}
-  .path-fill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:3px;background:linear-gradient(90deg,#e08aa5,var(--rose) 55%,var(--rose-deep));box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 3px 0 0 rgba(255,255,255,.22)}
-  .path-bookmark{position:absolute;top:-7px;left:0%;width:20px;height:42px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#d96a8d,#b8557c);box-shadow:inset -3px 0 0 rgba(0,0,0,.14),inset 3px 0 0 rgba(255,255,255,.22),0 6px 12px -6px rgba(168,58,95,.7)}
-  .path-bookmark::before,.path-bookmark::after{content:"";position:absolute;left:22%;right:22%;height:1.5px;background:rgba(255,255,255,.7)}
-  .path-bookmark::before{top:5px}.path-bookmark::after{bottom:5px}
+  .rows{position:relative;padding-left:38px;--path-fill:0%}
+  .rows::before{content:"";position:absolute;left:11px;top:18px;bottom:18px;width:3px;border-radius:99px;background:var(--blush)}
+  .rows::after{content:"";position:absolute;left:11px;top:18px;height:var(--path-fill);max-height:calc(100% - 36px);width:3px;border-radius:99px;background:linear-gradient(180deg,var(--rose),var(--rose-deep));transition:height .45s ease}
+  .row{position:relative;opacity:.58;transition:opacity .4s,background .4s,transform .4s,box-shadow .4s,border-color .4s}
+  .row::before{content:"";position:absolute;left:-34px;top:40px;width:13px;height:13px;border-radius:50%;background:var(--page);border:3px solid var(--blush);z-index:2;transition:all .4s}
+  .row.passed{opacity:.82}
+  .row.passed::before{background:var(--rose);border-color:var(--rose)}
+  .row.active{opacity:1;background:linear-gradient(180deg,#fff,var(--blush-2));transform:translateX(5px);box-shadow:0 16px 34px -24px rgba(168,58,95,.65);border-color:var(--blush)}
+  .row.active::before{background:var(--rose-deep);border-color:#fff;box-shadow:0 0 0 5px var(--blush-2),0 0 0 7px var(--rose);transform:scale(1.25)}
+  @media(max-width:700px){.rows{padding-left:28px}.rows::before,.rows::after{left:7px}.row::before{left:-27px;width:11px;height:11px}}
   .rows{margin-top:24px}
   .row{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:30px 6px;border-top:1px solid var(--line);border-radius:6px;transition:background .3s}
   .row:last-child{border-bottom:1px solid var(--line)}
@@ -441,13 +443,6 @@
       <h2 class="reveal">One road, <em>many milestones.</em></h2>
       <p class="ch-intro reveal">Education and experience on one winding road — because for Pratik, learning and leading were never separate journeys.</p>
 
-      <div class="path-progress">
-        <div class="path-progress-meta"><span></span><b id="pathPct">0%</b></div>
-        <div class="path-track" role="progressbar" aria-label="Progress through The Path" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pathBar">
-          <div class="path-fill" id="pathFill"></div>
-          <div class="path-bookmark" id="pathBookmark"></div>
-        </div>
-      </div>
 
       <div class="rows" id="pathRows">
         <article class="row reveal">
@@ -684,33 +679,35 @@
     });
   });
 
-  /* ---- path progress bar ---- */
+  /* ---- path vertical line: highlight one milestone at a time ---- */
   var pathRows = document.getElementById("pathRows");
-  var pathFill = document.getElementById("pathFill");
-  var pathBookmark = document.getElementById("pathBookmark");
-  var pathPct = document.getElementById("pathPct");
-  var pathBar = document.getElementById("pathBar");
+  var pathItems = pathRows ? Array.prototype.slice.call(pathRows.querySelectorAll(".row")) : [];
   var pathTicking = false;
-  function updatePathProgress(){
+  function updatePathLine(){
     pathTicking = false;
-    if(!pathRows) return;
-    var r = pathRows.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var total = r.height - vh * 0.55;
-    var done = vh * 0.72 - r.top;
-    var pct = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
-    var rounded = Math.round(pct * 100);
-    pathFill.style.width = (pct * 100) + "%";
-    pathBookmark.style.left = (pct * 100) + "%";
-    pathPct.textContent = rounded + "%";
-    pathBar.setAttribute("aria-valuenow", rounded);
+    if(!pathRows || !pathItems.length) return;
+    var focus = window.innerHeight * 0.52;
+    var best = 0, bestDist = Infinity;
+    pathItems.forEach(function(item,i){
+      var r = item.getBoundingClientRect();
+      var d = Math.abs((r.top + Math.min(r.height,window.innerHeight)*0.35) - focus);
+      if(d < bestDist){ bestDist = d; best = i; }
+    });
+    pathItems.forEach(function(item,i){
+      item.classList.toggle("active", i===best);
+      item.classList.toggle("passed", i<best);
+    });
+    var rowsRect = pathRows.getBoundingClientRect();
+    var activeRect = pathItems[best].getBoundingClientRect();
+    var fill = Math.max(0, Math.min(rowsRect.height-36, (activeRect.top-rowsRect.top)+44));
+    pathRows.style.setProperty("--path-fill", fill + "px");
   }
-  function requestPathProgress(){
-    if(!pathTicking){ pathTicking = true; requestAnimationFrame(updatePathProgress); }
+  function requestPathLine(){
+    if(!pathTicking){ pathTicking = true; requestAnimationFrame(updatePathLine); }
   }
-  window.addEventListener("scroll", requestPathProgress, {passive:true});
-  window.addEventListener("resize", requestPathProgress);
-  updatePathProgress();
+  window.addEventListener("scroll", requestPathLine, {passive:true});
+  window.addEventListener("resize", requestPathLine);
+  updatePathLine();
 
   /* ---- paper plane + date markers ---- */
   var markers = Array.prototype.slice.call(document.querySelectorAll(".marker"));
