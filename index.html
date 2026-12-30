@@ -255,6 +255,28 @@
   .copy{color:var(--soft);font-size:14px;margin:0}
   .fdate{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--soft);margin:26px 0 0}
 
+  /* book pages — every chapter */
+  section.chapter .wrap{position:relative;background:linear-gradient(90deg,rgba(246,215,224,.55),var(--page) 34px,var(--page));border:1px solid var(--line);border-radius:8px 20px 20px 8px;padding:52px 54px 58px 72px;box-shadow:inset 14px 0 0 rgba(201,79,120,.14),inset 15px 0 0 var(--blush),0 24px 44px -30px rgba(168,58,95,.45)}
+  section.chapter .wrap::before{content:"";position:absolute;left:34px;top:22px;bottom:22px;width:1.5px;background:linear-gradient(180deg,transparent,var(--blush),transparent)}
+  section.chapter .wrap::after{content:"✦";position:absolute;right:26px;top:20px;color:var(--gold);font-size:15px}
+  .ch-head{border-bottom:1px solid var(--line);padding-bottom:16px}
+  section.chapter h2{margin-top:22px}
+  .row,.paper,.off,.badge,.phd,.patent{background:linear-gradient(180deg,var(--page),#fff6f1)}
+  .row,.paper{border-radius:6px 14px 14px 6px;padding-left:18px;padding-right:18px}
+  /* epilogue alignment */
+  #contact .wrap{text-align:center}
+  #contact .ch-head{justify-content:center}
+  #contact .ch-intro{margin-left:auto;margin-right:auto}
+  #contact .contact-rows{max-width:720px;margin:42px auto 0;text-align:left;border:1px solid var(--line);border-radius:8px 18px 18px 8px;overflow:hidden;background:var(--page);box-shadow:inset 10px 0 0 rgba(201,79,120,.12)}
+  #contact .contact-rows a{padding:20px 24px 20px 34px}
+  #contact .contact-rows a:hover{padding-left:40px;background:var(--blush-2)}
+  @media (max-width:700px){
+    section.chapter .wrap{padding:38px 22px 42px 38px;border-radius:6px 16px 16px 6px}
+    section.chapter .wrap::before{left:20px}
+    #contact .contact-rows a{flex-direction:column;align-items:flex-start;gap:2px;padding:18px 20px 18px 30px}
+    #contact .contact-rows .v{text-align:left}
+  }
+
   /* private scroll elements */
   #markers{position:fixed;right:12px;top:50%;width:36px;height:0;transform:translateY(-50%);z-index:60;pointer-events:none}
   .marker{
@@ -558,7 +580,6 @@
         <a href="https://www.instagram.com/thepratik45/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@thepratik45</span></a>
         <a href="https://github.com/Thepratik45" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">thepratik45</span></a>
         <a href="https://orcid.org/0009-0000-4116-0383" target="_blank" rel="noopener"><span class="k">ORCID</span><span class="v">0009-0000-4116-0383</span></a>
-        <div class="crow"><span class="k">Campus</span><span class="v">Trinity College of Arts, Commerce and Science, Yevalewadi, Pune – 411048</span></div>
       </div>
     </div>
   </section>
