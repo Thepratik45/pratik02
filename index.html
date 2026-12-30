@@ -369,7 +369,7 @@
   #chapterIndicator .ci-kicker{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.88}
   #chapterIndicator strong{display:block;font-family:var(--serif);font-size:30px;line-height:1.12;letter-spacing:.01em;white-space:nowrap}
   #chapterIndicator.changed{animation:chapterPop .55s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes chapterPop{0%{transform:translateY(10px) scale(.94)}55%{transform:translateY(-4px) scale(1.045)}100%{transform:none}}
+  @keyframes chapterPop{0%{transform:rotate(180deg) translateY(10px) scale(.94)}55%{transform:rotate(180deg) translateY(-4px) scale(1.045)}100%{transform:rotate(180deg)}}
   @media(max-width:640px){footer{padding-bottom:118px}#chapterIndicator{left:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:150px;padding:9px 14px 10px 13px}#chapterIndicator strong{font-size:21px}.book-close{height:126px}.book-close i::before{font-size:24px}}
   @media(prefers-reduced-motion:reduce){.book-open{display:none}.photo-book::after{animation:none}.paper{transform:none;opacity:1;transition:none}.book-close i{transition:none;transform:none}}
 
@@ -432,12 +432,12 @@
   html.night .btn.solid{color:#2a1420}
   html.night img{filter:brightness(.92)}
   /* ---- vertical side rails: now reading / reader controls / page number ---- */
-  #chapterIndicator{left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-width:0;max-width:none;writing-mode:vertical-rl;padding:16px 10px;border-radius:18px 6px 6px 18px}
+  #chapterIndicator{left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-width:0;max-width:none;writing-mode:vertical-rl;transform:rotate(180deg);padding:16px 10px;border-radius:18px 6px 6px 18px}
   #chapterIndicator .ci-kicker{display:inline;margin-bottom:10px}
   #chapterIndicator strong{display:inline;font-size:22px}
   #readerControls{flex-direction:column;right:14px;top:76px}
   #readerControls button{min-width:42px;padding:0}
-  #pageNumber{right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));writing-mode:vertical-rl;padding:13px 7px}
+  #pageNumber{right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));writing-mode:vertical-rl;transform:rotate(180deg);padding:13px 7px}
   @media(max-width:640px){#chapterIndicator{left:6px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:0;padding:13px 7px}#chapterIndicator strong{font-size:18px}#readerControls{right:6px;top:64px}#readerControls button{min-width:36px;height:36px}#pageNumber{right:6px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:11px;padding:11px 5px}}
 </style>
 </head>
