@@ -416,6 +416,18 @@
   section.chapter .wrap.page-hover:hover::after,section.chapter .wrap.page-on::after{width:84px;height:84px}
   .paper.page-hover:hover,.paper.page-on{transform:rotateY(-28deg) translateX(22px) translateY(-8px) scale(1.03)}
   @media(prefers-reduced-motion:reduce){.photo-book::before{animation:none}.sig-flourish path{stroke-dashoffset:0;transition:none}section.chapter h2 em{background-size:100% 58%}.page-hover{transition:none}.page-hover:hover,.page-hover.page-on{transform:none}}
+
+  /* ---- reader controls: font size + night mode ---- */
+  #readerControls{position:fixed;right:16px;top:70px;z-index:1000;display:flex;gap:6px;background:rgba(255,250,247,.94);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 12px 26px -16px rgba(168,58,95,.7)}
+  #readerControls button{border:1px solid var(--line);background:var(--page);color:var(--rose-deep);border-radius:999px;min-width:42px;height:38px;padding:0 12px;font-weight:700;font-size:15px;line-height:1}
+  #readerControls button:hover{background:var(--blush-2)}
+  #readerControls button[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  @media(max-width:640px){#readerControls{right:10px;top:64px}#readerControls button{min-width:38px;height:36px;padding:0 10px}}
+  html.night{--paper:#1d1420;--page:#2a1d2e;--ink:#f3e4ec;--soft:#c9a7b8;--rose:#e58cae;--rose-deep:#f0a8c2;--blush:#4a2c42;--blush-2:#382335;--gold:#d9ab5e;--line:#4d3349;--shelf:#5a3d33}
+  html.night nav{background:rgba(29,20,32,.92)}
+  html.night #pageNumber,html.night #readerControls{background:rgba(42,29,46,.94)}
+  html.night .btn.solid{color:#2a1420}
+  html.night img{filter:brightness(.92)}
 </style>
 </head>
 <body>
@@ -423,6 +435,7 @@
 <div id="chapterIndicator" aria-hidden="true"><span class="ci-kicker">Now reading</span><strong id="chapterLabel">Cover</strong></div>
 <div id="pageShadow" aria-hidden="true"></div>
 <div id="pageNumber" aria-hidden="true">Page <b id="pageNow">1</b> / 45</div>
+<div id="readerControls" role="group" aria-label="Reading controls"><button id="fontMinus" type="button" aria-label="Decrease font size">A−</button><button id="fontPlus" type="button" aria-label="Increase font size">A+</button><button id="nightToggle" type="button" aria-label="Toggle night reading mode" aria-pressed="false">🌙</button></div>
 <div id="markers" aria-hidden="true">
   <div class="marker">🎳 19 • 02 • 26</div>
   <div class="marker">🏖️ 08 • 03 • 26</div>
@@ -957,6 +970,21 @@
     if(document.hidden && raf){ cancelAnimationFrame(raf); raf = null; }
     else if(!document.hidden && !raf){ raf = requestAnimationFrame(frame); }
   });
+})();
+</script>
+<script>
+(function(){
+  var scale=parseFloat(localStorage.getItem("readerFontScale")||"1");
+  if(!(scale>=0.9&&scale<=1.3))scale=1;
+  var main=document.querySelector("main"),footer=document.querySelector("footer");
+  function applyFont(){ if(main)main.style.zoom=scale; if(footer)footer.style.zoom=scale; localStorage.setItem("readerFontScale",scale.toFixed(2)); }
+  document.getElementById("fontMinus").addEventListener("click",function(){scale=Math.max(0.9,Math.round((scale-0.1)*10)/10);applyFont();});
+  document.getElementById("fontPlus").addEventListener("click",function(){scale=Math.min(1.3,Math.round((scale+0.1)*10)/10);applyFont();});
+  applyFont();
+  var btn=document.getElementById("nightToggle");
+  function applyNight(on){document.documentElement.classList.toggle("night",on);btn.setAttribute("aria-pressed",on?"true":"false");btn.textContent=on?"☀️":"🌙";localStorage.setItem("readerNight",on?"1":"0");}
+  applyNight(localStorage.getItem("readerNight")==="1");
+  btn.addEventListener("click",function(){applyNight(!document.documentElement.classList.contains("night"));});
 })();
 </script>
 </body>
