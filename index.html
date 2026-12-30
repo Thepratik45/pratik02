@@ -343,23 +343,39 @@
   .photo-book img{border-radius:6px 12px 12px 6px}
   .photo-book::after{content:"";position:absolute;right:18px;top:-4px;width:24px;height:118px;background:linear-gradient(180deg,var(--rose),var(--rose-deep));clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:0 8px 14px -8px rgba(168,58,95,.7);z-index:3;transform-origin:top center;animation:ribbonSway 4s ease-in-out infinite}
   @keyframes ribbonSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
-  .papers{perspective:1200px}
-  .paper{transform-origin:left center;transform:rotateY(-18deg);opacity:.25;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s,background .3s}
+  /* papers: obvious page-turn on hover / tap */
+  .papers{perspective:1100px}
+  .paper{position:relative;overflow:hidden;cursor:pointer;transform-origin:left center;transform:rotateY(-22deg);opacity:.2;box-shadow:0 0 0 rgba(168,58,95,0);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .55s,background .35s,box-shadow .45s}
+  .paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,var(--rose-deep),var(--rose) 55%,rgba(201,79,120,.15));opacity:.9}
+  .paper::after{content:"";position:absolute;right:0;top:0;width:46px;height:46px;background:linear-gradient(225deg,var(--paper) 0 48%,var(--blush) 50%,#fff 72%);clip-path:polygon(0 0,100% 0,100% 100%);transition:width .45s,height .45s}
   .paper.flipped{transform:rotateY(0);opacity:1}
-  .paper:hover{transform:rotateY(-4deg) translateX(4px)}
-  .book-close{width:min(340px,78vw);height:92px;margin:0 auto 18px;position:relative;perspective:900px}
-  .book-close i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,var(--blush),var(--page));border:1px solid var(--line);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
-  .book-close i:first-child{left:0;transform-origin:right center;border-radius:12px 2px 2px 12px;transform:rotateY(-58deg)}
-  .book-close i:last-child{right:0;transform-origin:left center;border-radius:2px 12px 12px 2px;transform:rotateY(58deg);background:linear-gradient(270deg,var(--blush),var(--page))}
+  .paper:hover,.paper:focus-visible,.paper.tap-flip{transform:rotateY(-15deg) translateX(12px) translateY(-5px) scale(1.015);background:linear-gradient(100deg,#fff,var(--blush-2) 72%,var(--blush));box-shadow:18px 24px 38px -24px rgba(168,58,95,.75);outline:none;z-index:2}
+  .paper:hover::after,.paper:focus-visible::after,.paper.tap-flip::after{width:78px;height:78px}
+  .paper:hover h4,.paper:focus-visible h4,.paper.tap-flip h4{color:var(--rose-deep)}
+  /* footer: large book that visibly closes, and replays */
+  .book-close{width:min(480px,88vw);height:154px;margin:0 auto 26px;position:relative;perspective:1000px;filter:drop-shadow(0 26px 28px rgba(168,58,95,.28))}
+  .book-close::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--page);border:2px solid var(--gold);color:var(--gold);font-size:22px;opacity:0;transition:opacity .5s .75s,transform .6s .75s}
+  .book-close i{position:absolute;top:0;bottom:0;width:50%;border:2px solid rgba(168,58,95,.45);transition:transform 1.55s cubic-bezier(.65,0,.25,1);backface-visibility:hidden}
+  .book-close i:first-child{left:0;transform-origin:right center;border-radius:18px 4px 4px 18px;transform:rotateY(-74deg);background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(168,58,95,.13) 26px),linear-gradient(90deg,#d96d90,var(--blush) 72%,var(--page))}
+  .book-close i:last-child{right:0;transform-origin:left center;border-radius:4px 18px 18px 4px;transform:rotateY(74deg);background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(168,58,95,.13) 26px),linear-gradient(270deg,#d96d90,var(--blush) 72%,var(--page))}
+  .book-close i::before{position:absolute;top:22px;font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.08em;color:var(--rose-deep)}
+  .book-close i:first-child::before{content:"THE";right:18px}
+  .book-close i:last-child::before{content:"END";left:18px}
   footer.closed .book-close i{transform:rotateY(0)}
-  #chapterIndicator{position:fixed;left:14px;bottom:18px;z-index:62;background:rgba(255,250,247,.92);border:1px solid var(--blush);border-left:6px solid var(--rose);border-radius:4px 14px 14px 4px;padding:8px 14px 8px 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);box-shadow:0 12px 26px -18px rgba(168,58,95,.7);pointer-events:none}
-  @media(max-width:640px){#chapterIndicator{left:8px;bottom:10px;font-size:10.5px;padding:7px 10px}}
+  footer.closed .book-close::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  /* chapter indicator: prominent fixed bookmark */
+  #chapterIndicator{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;min-width:178px;max-width:min(300px,72vw);background:linear-gradient(135deg,var(--rose-deep),var(--rose));color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:6px 18px 18px 6px;padding:11px 18px 12px 16px;box-shadow:0 18px 36px -16px rgba(120,35,66,.85);pointer-events:none}
+  #chapterIndicator .ci-kicker{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.88}
+  #chapterIndicator strong{display:block;font-family:var(--serif);font-size:25px;line-height:1.12;letter-spacing:.01em;white-space:nowrap}
+  #chapterIndicator.changed{animation:chapterPop .55s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes chapterPop{0%{transform:translateY(10px) scale(.94)}55%{transform:translateY(-4px) scale(1.045)}100%{transform:none}}
+  @media(max-width:640px){footer{padding-bottom:118px}#chapterIndicator{left:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:150px;padding:9px 14px 10px 13px}#chapterIndicator strong{font-size:21px}.book-close{height:126px}.book-close i::before{font-size:24px}}
   @media(prefers-reduced-motion:reduce){.book-open{display:none}.photo-book::after{animation:none}.paper{transform:none;opacity:1;transition:none}.book-close i{transition:none;transform:none}}
 </style>
 </head>
 <body>
 <div class="book-open" aria-hidden="true"><i></i><i></i></div>
-<div id="chapterIndicator" aria-hidden="true">Cover</div>
+<div id="chapterIndicator" aria-hidden="true"><span class="ci-kicker">Now reading</span><strong id="chapterLabel">Cover</strong></div>
 <div id="markers" aria-hidden="true">
   <div class="marker">🎳 19 • 02 • 26</div>
   <div class="marker">🏖️ 08 • 03 • 26</div>
@@ -531,19 +547,19 @@
       </div>
 
       <div class="papers">
-        <article class="paper reveal">
+        <article class="paper reveal" tabindex="0">
           <span class="no">01</span>
           <div><h4>Comparative Study of Java and Python Languages with Reference to Data Science</h4>
           <p>Which language truly serves the data scientist? A head-to-head study.</p></div>
           <div class="meta"><b>PUBLISHED</b>IJSREM · ISSN 2582-3930</div>
         </article>
-        <article class="paper reveal">
+        <article class="paper reveal" tabindex="0">
           <span class="no">02</span>
           <div><h4>Evaluating the Impact of Compiler Optimizations on Program Performance</h4>
           <p>A comparative analysis of C, C++ and Java — also presented at an international conference.</p></div>
           <div class="meta"><b>PUBLISHED</b>IRJMETS · ISSN 2582-5208</div>
         </article>
-        <article class="paper reveal">
+        <article class="paper reveal" tabindex="0">
           <span class="no">03</span>
           <div><h4>Benchmarking Modern AI Chatbots</h4>
           <p>A multidimensional evaluation of ChatGPT, Google Gemini and Microsoft Copilot.</p></div>
@@ -738,18 +754,27 @@
 
 
   /* book effects */
+  var footer = document.getElementById("footer");
   requestAnimationFrame(function(){ setTimeout(function(){ document.body.classList.add("opened"); }, reduced?0:180); });
   var paperObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("flipped"); paperObs.unobserve(e.target); } }); },{threshold:.28});
   document.querySelectorAll(".paper").forEach(function(el){ if(reduced) el.classList.add("flipped"); else paperObs.observe(el); });
-  var closeObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ footer.classList.add("closed"); closeObs.disconnect(); } }); },{threshold:.22});
+  document.querySelectorAll(".paper").forEach(function(el){ el.addEventListener("click",function(){ el.classList.toggle("tap-flip"); }); });
+  var closeObs = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting) footer.classList.add("closed");
+    else if(e.boundingClientRect.top > 0) footer.classList.remove("closed");
+  }); },{threshold:.08,rootMargin:"0px 0px -28% 0px"});
   closeObs.observe(footer);
   var indicator = document.getElementById("chapterIndicator");
+  var chapterLabel = document.getElementById("chapterLabel");
   var chapterNames = [["person","Chapter 01 · Person"],["path","Chapter 02 · Path"],["work","Chapter 03 · Work"],["contact","Epilogue"]];
   function updateIndicator(){
     var label="Cover", focus=window.innerHeight*.45;
     chapterNames.forEach(function(pair){ var el=document.getElementById(pair[0]); if(el && el.getBoundingClientRect().top<=focus) label=pair[1]; });
     if(footer.getBoundingClientRect().top<=window.innerHeight*.72) label="The End";
-    indicator.textContent=label;
+    if(chapterLabel.textContent!==label){
+      chapterLabel.textContent=label;
+      indicator.classList.remove("changed"); void indicator.offsetWidth; indicator.classList.add("changed");
+    }
   }
   window.addEventListener("scroll",updateIndicator,{passive:true});
   window.addEventListener("resize",updateIndicator);
@@ -758,7 +783,6 @@
   /* ---- paper plane + date markers ---- */
   var markers = Array.prototype.slice.call(document.querySelectorAll(".marker"));
   var plane = document.getElementById("plane");
-  var footer = document.getElementById("footer");
   /* scroll-progress stops where each marker shows and the plane hovers beside it */
   var stops = [0.10, 0.24, 0.38, 0.52, 0.66, 0.80];
   var dwell = 0.055; /* half-width of the hover pause around each stop */
