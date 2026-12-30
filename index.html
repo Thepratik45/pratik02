@@ -167,7 +167,7 @@ h1 .gold{background:linear-gradient(100deg,var(--gold) 10%,var(--gold-bright) 45
 .throne{position:relative;max-width:360px;margin:0 auto;width:100%}
 .throne-spires{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:118%;z-index:0;opacity:.95}
 .portrait{position:relative;z-index:1;margin:0 12%;border-radius:200px 200px 14px 14px;overflow:hidden;
-  border:1px solid var(--gold);box-shadow:0 0 0 7px #14110c,0 0 0 8px var(--line),0 34px 70px rgba(0,0,0,.75),0 0 90px rgba(224,138,60,.14)}
+  border:1px solid var(--gold);box-shadow:0 0 0 7px #14110c,0 0 0 8px var(--line),0 34px 70px rgba(0,0,0,.75)}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:900/1236;object-fit:cover;object-position:top center}
 .throne-base{position:relative;z-index:1;text-align:center;margin-top:20px}
 .crest{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold)}
@@ -398,7 +398,7 @@ h1 .gold .ltr{background:linear-gradient(100deg,var(--gold),var(--gold-bright) 5
 .portrait{transition:box-shadow 1.4s ease}
 .portrait img{transition:opacity 1.25s ease,transform 1.25s ease}
 .throne.empty .portrait img{opacity:0;transform:translateY(28px) scale(.985)}
-.throne.seated .portrait{box-shadow:0 0 0 7px #14110c,0 0 0 8px var(--gold),0 34px 70px rgba(0,0,0,.75),0 0 120px rgba(224,138,60,.35)}
+.throne.seated .portrait{box-shadow:0 0 0 7px #14110c,0 0 0 8px var(--gold),0 34px 70px rgba(0,0,0,.75)}
 .seat-btn{display:none;position:absolute;top:0;left:12%;right:12%;aspect-ratio:900/1236;z-index:2;
   border-radius:200px 200px 14px 14px;border:1px dashed rgba(201,163,92,.55);cursor:pointer;
   background:radial-gradient(ellipse at 50% 30%,rgba(224,138,60,.15),transparent 55%),linear-gradient(180deg,rgba(20,16,11,.2),rgba(12,10,8,.74));
@@ -561,11 +561,9 @@ body.carving .carve-line{animation:carveline 2.1s ease forwards}
 h1 .ltr.on{text-shadow:0 0 18px rgba(238,243,247,.35),0 2px 0 rgba(0,0,0,.65)}
 /* crown descends */
 .crown-descend{position:absolute;left:50%;top:-34px;width:104px;z-index:6;pointer-events:none;opacity:0;
-  transform:translate(-50%,-86px);filter:drop-shadow(0 0 22px rgba(245,200,107,.55))}
-.crown-descend::after{content:"";position:absolute;left:50%;top:58px;width:150px;height:190px;transform:translateX(-50%);
-  background:linear-gradient(180deg,rgba(245,200,107,.34),transparent 78%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.2s ease .5s}
+  transform:translate(-50%,-86px)}
+.crown-descend::after{content:none}
 .throne.seated .crown-descend{animation:crowndown 2.4s cubic-bezier(.25,.7,.3,1) .35s forwards}
-.throne.seated .crown-descend::after{opacity:1}
 @keyframes crowndown{0%{opacity:0;transform:translate(-50%,-86px)}30%{opacity:1}100%{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:640px){.crown-descend{width:84px;top:-26px}}
 /* section battle beat: sword plants the banner */
