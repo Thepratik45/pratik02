@@ -426,11 +426,34 @@
   #readerControls button:hover{background:var(--blush-2)}
   #readerControls button[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
   @media(max-width:640px){#readerControls{right:10px;top:64px}#readerControls button{min-width:38px;height:36px;padding:0 10px}}
-  html.night{--paper:#1d1420;--page:#2a1d2e;--ink:#f3e4ec;--soft:#c9a7b8;--rose:#e58cae;--rose-deep:#f0a8c2;--blush:#4a2c42;--blush-2:#382335;--gold:#d9ab5e;--line:#4d3349;--shelf:#5a3d33}
-  html.night nav{background:rgba(29,20,32,.92)}
-  html.night #pageNumber,html.night #readerControls{background:rgba(42,29,46,.94)}
-  html.night .btn.solid{color:#2a1420}
-  html.night img{filter:brightness(.92)}
+  /* warm lamplight night grading: espresso paper, cream ink, rose + gold */
+  html.night{--paper:#17100d;--page:#261914;--ink:#f7ead9;--soft:#dec0aa;--rose:#f2a7ba;--rose-deep:#ffc4d1;--blush:#66323d;--blush-2:#3a211c;--gold:#e8bd6d;--line:#5d4032;--shelf:#7a4e32;color-scheme:dark}
+  html.night body{background:radial-gradient(ellipse 90% 55% at 50% -10%,#3a2418 0,#211511 48%,var(--paper) 100%)}
+  html.night ::selection{background:#7a3b47;color:#fff3df}
+  html.night nav{background:rgba(23,16,13,.93);border-bottom-color:#4c3226}
+  html.night .hero::before{background:radial-gradient(ellipse 62% 46% at 72% 8%,rgba(255,183,92,.34),rgba(255,150,84,.12) 44%,transparent 72%),conic-gradient(from 205deg at 72% -4%,transparent 0deg,rgba(255,196,110,.13) 18deg,transparent 38deg)}
+  html.night section.chapter .wrap,html.night .contents{background:linear-gradient(90deg,rgba(122,59,71,.34),var(--page) 34px,#2b1c16);border-color:var(--line);box-shadow:inset 14px 0 0 rgba(242,167,186,.10),inset 15px 0 0 #66323d,0 24px 44px -30px rgba(0,0,0,.85)}
+  html.night .row,html.night .paper,html.night .off,html.night .badge,html.night .phd,html.night .patent{background:linear-gradient(180deg,#2d1e18,#241611)}
+  html.night .row.active{background:linear-gradient(180deg,#3b251d,#33201a);border-color:#7a4650;box-shadow:0 16px 34px -24px rgba(0,0,0,.9)}
+  html.night .row.active::before{border-color:#f7ead9}
+  html.night .paper:focus-visible,html.night .paper.tap-flip{background:linear-gradient(100deg,#3d2820,var(--blush-2) 72%,#4a2a2c)}
+  @media(hover:hover) and (pointer:fine){html.night .paper:hover{background:linear-gradient(100deg,#3d2820,var(--blush-2) 72%,#4a2a2c)}}
+  html.night .paper::after,html.night .page-hover::after{background:linear-gradient(225deg,var(--paper) 0 48%,#66323d 50%,#8a5a4a 72%)}
+  html.night .plank{background:linear-gradient(180deg,#96603c,var(--shelf))}
+  html.night .spine.b1{background:linear-gradient(180deg,#a94f68,#873c55)}html.night .spine.b2{background:linear-gradient(180deg,#8f425f,#71324e)}html.night .spine.b3{background:linear-gradient(180deg,#b96a7f,#965166)}html.night .spine.b4{background:linear-gradient(180deg,#c99a4e,#9c712e)}
+  html.night .book-open i{background:linear-gradient(90deg,#6d3543,#8a4a55)}html.night .book-open i:last-child{background:linear-gradient(270deg,#6d3543,#8a4a55)}
+  html.night .book-close i:first-child{background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(255,196,209,.10) 26px),linear-gradient(90deg,#7c3d4c,#57302f 72%,var(--page))}
+  html.night .book-close i:last-child{background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(255,196,209,.10) 26px),linear-gradient(270deg,#7c3d4c,#57302f 72%,var(--page))}
+  html.night section.chapter h2 em{background-image:linear-gradient(100deg,transparent 1%,rgba(190,116,45,.48) 4%,rgba(190,116,45,.48) 96%,transparent 99%)}
+  html.night #pageNumber,html.night #readerControls{background:rgba(38,25,20,.95);border-color:#6a4836}
+  html.night #readerControls button{background:#312019;color:var(--rose-deep);border-color:#6a4836}
+  html.night #readerControls button:hover{background:#472c25}
+  html.night #readerControls button[aria-pressed="true"]{background:#a94f68;color:#fff7e8;border-color:var(--gold)}
+  html.night #chapterIndicator{background:linear-gradient(135deg,#7c3549,#a94f68);color:#fff7e8;border-color:rgba(255,231,190,.85);outline-color:var(--gold)}
+  html.night .btn.solid{background:#c95f7d;color:#fff7e8;border-color:#e8a0b2}
+  html.night .ch-num,html.night .now{background:#b65472;color:#fff7e8}
+  html.night img{filter:brightness(.90) sepia(.10) contrast(.97)}
+  html.night #pageShadow{background:linear-gradient(270deg,rgba(0,0,0,var(--shadow-a,.22)),transparent)}
   /* ---- vertical side rails: now reading / reader controls / page number ---- */
   #chapterIndicator{left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-width:0;max-width:none;writing-mode:vertical-rl;transform:rotate(180deg);padding:16px 10px;border-radius:18px 6px 6px 18px}
   #chapterIndicator .ci-kicker{display:inline;margin-bottom:10px}
