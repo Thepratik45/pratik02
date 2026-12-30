@@ -194,7 +194,7 @@
   .path-progress-meta b{font-weight:500;color:var(--rose-deep)}
   .path-track{position:relative;height:12px;border-radius:3px;background:linear-gradient(180deg,#f0d2bd,var(--shelf));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 18px -12px rgba(122,85,99,.55);overflow:visible}
   .path-fill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:3px;background:linear-gradient(90deg,#e08aa5,var(--rose) 55%,var(--rose-deep));box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 3px 0 0 rgba(255,255,255,.22)}
-  .path-bookmark{position:absolute;top:-7px;left:0%;width:18px;height:28px;transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#d96a8d,#b8557c);box-shadow:inset -3px 0 0 rgba(0,0,0,.14),inset 3px 0 0 rgba(255,255,255,.22),0 6px 12px -6px rgba(168,58,95,.7)}
+  .path-bookmark{position:absolute;top:-7px;left:0%;width:20px;height:42px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#d96a8d,#b8557c);box-shadow:inset -3px 0 0 rgba(0,0,0,.14),inset 3px 0 0 rgba(255,255,255,.22),0 6px 12px -6px rgba(168,58,95,.7)}
   .path-bookmark::before,.path-bookmark::after{content:"";position:absolute;left:22%;right:22%;height:1.5px;background:rgba(255,255,255,.7)}
   .path-bookmark::before{top:5px}.path-bookmark::after{bottom:5px}
   .rows{margin-top:24px}
@@ -442,7 +442,7 @@
       <p class="ch-intro reveal">Education and experience on one winding road — because for Pratik, learning and leading were never separate journeys.</p>
 
       <div class="path-progress">
-        <div class="path-progress-meta"><span>Reading the path</span><b id="pathPct">0%</b></div>
+        <div class="path-progress-meta"><span></span><b id="pathPct">0%</b></div>
         <div class="path-track" role="progressbar" aria-label="Progress through The Path" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pathBar">
           <div class="path-fill" id="pathFill"></div>
           <div class="path-bookmark" id="pathBookmark"></div>
