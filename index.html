@@ -431,6 +431,14 @@
   html.night #pageNumber,html.night #readerControls{background:rgba(42,29,46,.94)}
   html.night .btn.solid{color:#2a1420}
   html.night img{filter:brightness(.92)}
+  /* ---- vertical side rails: now reading / reader controls / page number ---- */
+  #chapterIndicator{left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-width:0;max-width:none;writing-mode:vertical-rl;padding:16px 10px;border-radius:18px 6px 6px 18px}
+  #chapterIndicator .ci-kicker{display:inline;margin-bottom:10px}
+  #chapterIndicator strong{display:inline;font-size:22px}
+  #readerControls{flex-direction:column;right:14px;top:76px}
+  #readerControls button{min-width:42px;padding:0}
+  #pageNumber{right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));writing-mode:vertical-rl;padding:13px 7px}
+  @media(max-width:640px){#chapterIndicator{left:6px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:0;padding:13px 7px}#chapterIndicator strong{font-size:18px}#readerControls{right:6px;top:64px}#readerControls button{min-width:36px;height:36px}#pageNumber{right:6px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:11px;padding:11px 5px}}
 </style>
 </head>
 <body>
